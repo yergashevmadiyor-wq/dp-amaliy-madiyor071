@@ -1,11 +1,11 @@
-def eng_kam_tanga(coins, amount):
-    dp = [float('inf')] * (amount + 1)
-    dp[0] = 0
-    for coin in coins:
-        for i in range(coin, amount + 1):
-            dp[i] = min(dp[i], dp[i - coin] + 1)
-    return dp[amount] if dp[amount] != float('inf') else -1
+def fib(n):
+    if n <= 1:
+        return n
+    dp = [0] * (n + 1)
+    dp[1] = 1
+    for i in range(2, n + 1):
+        dp[i] = dp[i-1] + dp[i-2]
+    return dp[n]
 
-# Misollar
-print(eng_kam_tanga([1, 5, 6, 9], 11))   # 2  (5+6)
-print(eng_kam_tanga([1, 3, 4], 6))       # 2  (3+3 yoki 1+1+4)
+print(fib(10))   # 55
+print(fib(40))   # 102334155
